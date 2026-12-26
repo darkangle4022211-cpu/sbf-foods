@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+:root {
+  /* Typography tokens (self-hosted Google Fonts) */
+  --font-barlow-condensed: "Barlow Condensed";
+  --font-jakarta: "Plus Jakarta Sans";
+  --font-noto-urdu: "Noto Nastaliq Urdu";
+
+  /* Extracted SBF Foods (Sultan Bahoo Foods) Brand Tokens */
+  --sbf-crimson: #9b332e;
+  --sbf-crimson-hover: #812723;
+  --sbf-crimson-bright: #b14f42;
+  --sbf-crimson-soft: #fdf2f0;
+  --sbf-gold: #f7cb26;
+  --sbf-gold-deep: #d4a017;
+  --sbf-amber: #cf883d;
+
+  --sbf-bg: #faf8f5;
+  --sbf-surface: #ffffff;
+  --sbf-surface-muted: #f3efe9;
+  --sbf-border: #e4ddd4;
+
+  --sbf-ink: #1e1b18;
+  --sbf-ink-muted: #4b4853;
+  --sbf-whatsapp: #15803d;
+
+  --radius-sm: 0.5rem;
+  --radius-md: 0.875rem;
+  --radius-lg: 1.25rem;
+}
+
+@theme inline {
+  --font-display: var(--font-barlow-condensed), system-ui, sans-serif;
+  --font-sans: var(--font-jakarta), system-ui, sans-serif;
+  --font-urdu: var(--font-noto-urdu), system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--sbf-bg);
+  color: var(--sbf-ink);
+  font-family: var(--font-jakarta), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Typography utilities */
+.font-display {
+  font-family: var(--font-barlow-condensed), system-ui, sans-serif;
+}
+
+html[dir="rtl"] body {
+  font-family: var(--font-noto-urdu), var(--font-jakarta), system-ui, sans-serif;
+}
+
+html[dir="rtl"] .urdu-copy,
+.urdu-text {
+  font-family: var(--font-noto-urdu), system-ui, sans-serif;
+  line-height: 2.05;
+}
+
+/* Keep prices & phone numbers crisp and aligned */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Accessible focus ring */
+:focus-visible {
+  outline: 2px solid var(--sbf-crimson);
+  outline-offset: 2px;
+}
+
+/* Hide scrollbars cleanly for horizontal category pills */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Print styling for kitchen order slips */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+}
